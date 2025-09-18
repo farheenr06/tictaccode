@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub - STEM Learning</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/student.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="student-page">
+    <header class="student-header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-atom"></i>
+            </div>
+            <h1 data-translate="welcome-student">Welcome, Student</h1>
+        </div>
+        
+        <div class="header-right">
+            <div class="language-toggle">
+                <button id="lang-toggle" class="lang-btn">
+                    <i class="fas fa-globe"></i>
+                    <span id="current-lang">EN</span>
+                </button>
+                <div id="lang-dropdown" class="lang-dropdown hidden">
+                    <button data-lang="en">English</button>
+                    <button data-lang="hi">हिंदी</button>
+                    <button data-lang="mr">मराठी</button>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="student-name">Student</span>
+                    <span class="user-level" data-translate="level">Level 1</span>
+                </div>
+            </div>
+            
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="student-main">
+        <div class="progress-overview">
+            <div class="progress-card">
+                <i class="fas fa-trophy"></i>
+                <div class="progress-info">
+                    <span class="progress-number" id="total-badges">5</span>
+                    <span data-translate="badges-earned">Badges Earned</span>
+                </div>
+            </div>
+            
+            <div class="progress-card">
+                <i class="fas fa-building"></i>
+                <div class="progress-info">
+                    <span class="progress-number" id="village-buildings">3</span>
+                    <span data-translate="village-buildings">Village Buildings</span>
+                </div>
+            </div>
+            
+            <div class="progress-card">
+                <i class="fas fa-lightning-bolt"></i>
+                <div class="progress-info">
+                    <span class="progress-number" id="quiz-streak">7</span>
+                    <span data-translate="day-streak">Day Streak</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-modes">
+            <div class="mode-card village-mode" onclick="openMode('village')">
+                <div class="mode-header">
+                    <i class="fas fa-city"></i>
+                    <h2 data-translate="stem-village">STEM Village</h2>
+                </div>
+                <p data-translate="village-description">Build your virtual village by mastering STEM concepts</p>
+                <div class="mode-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <span>60% Complete</span>
+                </div>
+                <button class="mode-btn">
+                    <span data-translate="continue-building">Continue Building</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="mode-card battle-mode" onclick="openMode('battle')">
+                <div class="mode-header">
+                    <i class="fas fa-sword"></i>
+                    <h2 data-translate="knowledge-battle">Knowledge Battle</h2>
+                </div>
+                <p data-translate="battle-description">Challenge others in fast-paced quiz battles</p>
+                <div class="battle-stats">
+                    <div class="stat">
+                        <span class="stat-number">12</span>
+                        <span data-translate="wins">Wins</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span data-translate="losses">Losses</span>
+                    </div>
+                </div>
+                <button class="mode-btn">
+                    <span data-translate="start-battle">Start Battle</span>
+                    <i class="fas fa-play"></i>
+                </button>
+            </div>
+
+            <div class="mode-card lab-mode" onclick="openMode('lab')">
+                <div class="mode-header">
+                    <i class="fas fa-flask"></i>
+                    <h2 data-translate="virtual-lab">Build Your Lab</h2>
+                </div>
+                <p data-translate="lab-description">Conduct interactive experiments and learn by doing</p>
+                <div class="experiments-completed">
+                    <div class="experiment-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="experiment-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="experiment-icon incomplete">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                </div>
+                <button class="mode-btn">
+                    <span data-translate="start-experiment">Start Experiment</span>
+                    <i class="fas fa-microscope"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="recent-achievements">
+            <h3 data-translate="recent-achievements">Recent Achievements</h3>
+            <div class="achievements-list">
+                <div class="achievement-item">
+                    <div class="achievement-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h4 data-translate="circuit-master">Circuit Master</h4>
+                        <p data-translate="completed-circuit-lab">Completed the Circuit Lab experiment</p>
+                        <span class="achievement-time">2 hours ago</span>
+                    </div>
+                </div>
+                
+                <div class="achievement-item">
+                    <div class="achievement-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h4 data-translate="botanist">Young Botanist</h4>
+                        <p data-translate="photosynthesis-expert">Mastered photosynthesis concepts</p>
+                        <span class="achievement-time">1 day ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Game Mode Modals -->
+    <div id="village-modal" class="modal">
+        <div class="modal-content village-content">
+            <div class="modal-header">
+                <h2 data-translate="stem-village">STEM Village</h2>
+                <button class="close-btn" onclick="closeModal('village-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="village-map">
+                <div class="village-building built" data-building="lab">
+                    <i class="fas fa-flask"></i>
+                    <span data-translate="chemistry-lab">Chemistry Lab</span>
+                </div>
+                <div class="village-building built" data-building="farm">
+                    <i class="fas fa-seedling"></i>
+                    <span data-translate="bio-farm">Bio Farm</span>
+                </div>
+                <div class="village-building built" data-building="workshop">
+                    <i class="fas fa-cog"></i>
+                    <span data-translate="physics-workshop">Physics Workshop</span>
+                </div>
+                <div class="village-building locked" data-building="observatory">
+                    <i class="fas fa-telescope"></i>
+                    <span data-translate="observatory">Observatory</span>
+                </div>
+                <div class="village-building locked" data-building="library">
+                    <i class="fas fa-book"></i>
+                    <span data-translate="library">Library</span>
+                </div>
+            </div>
+            
+            <div class="village-quiz">
+                <h3 data-translate="unlock-next-building">Answer questions to unlock the next building!</h3>
+                <div class="quiz-container">
+                    <div class="question-card">
+                        <h4 data-translate="sample-question">What is the chemical symbol for water?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="selectQuizAnswer(this, false)">CO₂</button>
+                            <button class="quiz-option" onclick="selectQuizAnswer(this, true)">H₂O</button>
+                            <button class="quiz-option" onclick="selectQuizAnswer(this, false)">O₂</button>
+                            <button class="quiz-option" onclick="selectQuizAnswer(this, false)">NaCl</button>
+                        </div>
+                    </div>
+                    <div class="quiz-progress">
+                        <span data-translate="question-progress">Question 1 of 10</span>
+                        <div class="quiz-score">
+                            <span data-translate="score">Score: </span>
+                            <span id="quiz-score">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="battle-modal" class="modal">
+        <div class="modal-content battle-content">
+            <div class="modal-header">
+                <h2 data-translate="knowledge-battle">Knowledge Battle</h2>
+                <button class="close-btn" onclick="closeModal('battle-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="battle-arena">
+                <div class="battle-player">
+                    <div class="player-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="player-info">
+                        <h3 data-translate="you">You</h3>
+                        <div class="health-bar">
+                            <div class="health-fill" id="player-health" style="width: 100%"></div>
+                        </div>
+                        <span class="player-score" id="player-battle-score">0</span>
+                    </div>
+                </div>
+                
+                <div class="battle-vs">
+                    <i class="fas fa-bolt"></i>
+                    <span data-translate="vs">VS</span>
+                </div>
+                
+                <div class="battle-opponent">
+                    <div class="player-avatar opponent">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="player-info">
+                        <h3 data-translate="ai-opponent">AI Opponent</h3>
+                        <div class="health-bar">
+                            <div class="health-fill" id="opponent-health" style="width: 100%"></div>
+                        </div>
+                        <span class="player-score" id="opponent-score">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="battle-question">
+                <div class="battle-timer">
+                    <div class="timer-circle">
+                        <span id="battle-timer">10</span>
+                    </div>
+                </div>
+                <h3 id="battle-question-text" data-translate="sample-battle-question">Which planet is known as the Red Planet?</h3>
+                <div class="battle-options">
+                    <button class="battle-option" onclick="selectBattleAnswer(this, false)">Venus</button>
+                    <button class="battle-option" onclick="selectBattleAnswer(this, true)">Mars</button>
+                    <button class="battle-option" onclick="selectBattleAnswer(this, false)">Jupiter</button>
+                    <button class="battle-option" onclick="selectBattleAnswer(this, false)">Saturn</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lab-modal" class="modal">
+        <div class="modal-content lab-content">
+            <div class="modal-header">
+                <h2 data-translate="virtual-lab">Virtual Lab</h2>
+                <button class="close-btn" onclick="closeModal('lab-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="lab-experiment">
+                <div class="experiment-selector">
+                    <h3 data-translate="select-experiment">Select an Experiment</h3>
+                    <div class="experiment-options">
+                        <button class="experiment-btn active" onclick="loadExperiment('circuit')">
+                            <i class="fas fa-bolt"></i>
+                            <span data-translate="simple-circuit">Simple Circuit</span>
+                        </button>
+                        <button class="experiment-btn" onclick="loadExperiment('photosynthesis')">
+                            <i class="fas fa-leaf"></i>
+                            <span data-translate="photosynthesis">Photosynthesis</span>
+                        </button>
+                        <button class="experiment-btn" onclick="loadExperiment('water-cycle')">
+                            <i class="fas fa-tint"></i>
+                            <span data-translate="water-cycle">Water Cycle</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lab-workspace">
+                    <div class="toolbox">
+                        <h4 data-translate="components">Components</h4>
+                        <div class="tool-items">
+                            <div class="tool-item" draggable="true" data-tool="battery">
+                                <i class="fas fa-battery-full"></i>
+                                <span data-translate="battery">Battery</span>
+                            </div>
+                            <div class="tool-item" draggable="true" data-tool="bulb">
+                                <i class="fas fa-lightbulb"></i>
+                                <span data-translate="bulb">Bulb</span>
+                            </div>
+                            <div class="tool-item" draggable="true" data-tool="wire">
+                                <i class="fas fa-minus"></i>
+                                <span data-translate="wire">Wire</span>
+                            </div>
+                            <div class="tool-item" draggable="true" data-tool="switch">
+                                <i class="fas fa-toggle-off"></i>
+                                <span data-translate="switch">Switch</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="experiment-area" id="experiment-canvas">
+                        <div class="drop-zone" data-accepts="battery">
+                            <i class="fas fa-plus"></i>
+                            <span data-translate="drop-battery">Drop Battery Here</span>
+                        </div>
+                        <div class="drop-zone" data-accepts="bulb">
+                            <i class="fas fa-plus"></i>
+                            <span data-translate="drop-bulb">Drop Bulb Here</span>
+                        </div>
+                        <div class="drop-zone" data-accepts="wire">
+                            <i class="fas fa-plus"></i>
+                            <span data-translate="drop-wire">Drop Wire Here</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experiment-controls">
+                    <button class="control-btn" onclick="runExperiment()">
+                        <i class="fas fa-play"></i>
+                        <span data-translate="run-experiment">Run Experiment</span>
+                    </button>
+                    <button class="control-btn secondary" onclick="resetExperiment()">
+                        <i class="fas fa-redo"></i>
+                        <span data-translate="reset">Reset</span>
+                    </button>
+                </div>
+                
+                <div class="experiment-feedback" id="experiment-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/student-dashboard.js"></script>
+    <script src="js/game-modes.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
